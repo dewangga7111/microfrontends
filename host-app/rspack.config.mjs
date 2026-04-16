@@ -75,6 +75,9 @@ export default defineConfig({
       name: 'host_app',
       filename: 'remoteEntry.js',
       runtimePlugins: [path.resolve(__dirname, 'src/mf-runtime-plugin.ts')],
+      exposes: {
+        './ConfirmationContext': './src/contexts/confirmation-context',
+      },
       remotes: {
         shared_app: 'shared_app@http://localhost:3005/remoteEntry.js',
         auth_app: 'auth_app@http://localhost:3001/remoteEntry.js',

@@ -75,7 +75,7 @@ export default defineConfig({
       name: 'users_app',
       filename: 'remoteEntry.js',
       remotes: {
-        shared_app: 'shared_app@http://localhost:3005/remoteEntry.js',
+        host_app: 'host_app@http://localhost:3000/remoteEntry.js',
       },
       exposes: {
         './UsersTable': './src/pages/users/views/users-table.tsx',

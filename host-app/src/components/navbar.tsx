@@ -21,7 +21,7 @@ import { EllipsisVertical, LogOut, Menu, User } from "lucide-react";
 import { MobileView, isMobile } from "react-device-detect";
 
 import SidebarContent from "./sidebar/sidebar-content";
-import { useConfirmation, ConfirmationProvider } from "shared_app/ConfirmationContext";
+import { useConfirmation } from "@/contexts/confirmation-context";
 import { showSuccessToast } from "@/utils/common";
 import { ManagedPopover } from "@/components/popover/managed-popover";
 import constants from "@/utils/constants"
@@ -42,7 +42,7 @@ export const Navbar = ({ sidebarOpen, setSidebarOpen }: NavbarProps) => {
   if (!mounted) return null;
 
   return (
-    <ConfirmationProvider>
+    <>
       <HeroNavbar
         maxWidth="full"
         height="50px"
@@ -167,6 +167,6 @@ export const Navbar = ({ sidebarOpen, setSidebarOpen }: NavbarProps) => {
           </DrawerContent>
         </Drawer>
       </MobileView>
-    </ConfirmationProvider>
+    </>
   );
 };

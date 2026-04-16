@@ -9,7 +9,7 @@ import { TableColumnType, TableRowType } from "@/types/table";
 import { FilterField } from "@/types/filter";
 import { getRoles, deleteRole } from "@/pages/roles/api/roles-api";
 import { Role } from "@/types/roles";
-import { ConfirmationProvider, useConfirmation } from "shared_app/ConfirmationContext";
+import { ConfirmationProvider, useConfirmation } from "host_app/ConfirmationContext";
 import { showSuccessToast } from "@/utils/common";
 import RenderCell from "./cells/render-cell";
 
