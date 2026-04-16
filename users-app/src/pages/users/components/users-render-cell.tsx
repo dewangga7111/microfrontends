@@ -5,7 +5,7 @@ import { useNavigate } from "react-router-dom";
 import constants from "@/utils/constants";
 import { RenderCellProps } from "@/types/table";
 import { formatEllipsis, showSuccessToast } from "@/utils/common";
-import { useConfirmation } from "@/contexts/confirmation-context";
+import { useConfirmation } from "shared_app/ConfirmationContext";
 import { ManagedPopover } from "@/components/popover/managed-popover";
 import { deleteUser } from "@/pages/users/api/users-api";
 

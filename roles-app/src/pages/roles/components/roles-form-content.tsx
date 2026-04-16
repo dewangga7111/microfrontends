@@ -6,7 +6,7 @@ import { useNavigate } from "react-router-dom";
 import AppTextInput from "@/components/forms/app-text-input";
 import AppTextarea from "@/components/forms/app-textarea";
 import { showErrorToast, showSuccessToast } from "@/utils/common";
-import { useConfirmation } from "@/contexts/confirmation-context";
+import { useConfirmation } from "shared_app/ConfirmationContext";
 import { actionButtons, button, form, inputContainer } from "@/components/primitives";
 import constants from "@/utils/constants";
 import { getRoleById } from "@/pages/roles/api/roles-api";

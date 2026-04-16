@@ -60,3 +60,11 @@ declare module 'shared_app/ConfirmationContext' {
     }) => void;
   };
 }
+
+declare module "shared_app/ManagedPopover" {
+  export const ManagedPopover: React.ComponentType<{
+    children: React.ReactNode,
+    trigger: React.ReactNode,
+    placement?: string
+  }>;
+}

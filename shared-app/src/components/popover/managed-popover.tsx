@@ -19,22 +19,23 @@ export const ManagedPopover = ({ trigger, children, ...props }: ManagedPopoverPr
     console.log(isPopoverOpen, "buka");
   }, [isPopoverOpen]);
 
-  return (
-    <div>
+  // return (
+  //   <div>
 
-      <Button variant="light" size="sm" isIconOnly onClick={() => setIsPopoverOpen((v) => !v)}>
-        buka
-      </Button>
-      <Dropdown
-        isOpen={isPopoverOpen}
-        onClose={() => setIsPopoverOpen(false)}
-      >
-        {children}</Dropdown>
-    </div>
-  )
+  //     <Button variant="light" size="sm" isIconOnly onClick={() => setIsPopoverOpen((v) => !v)}>
+  //       buka
+  //     </Button>
+  //     <Dropdown
+  //       isOpen={isPopoverOpen}
+  //       onClose={() => setIsPopoverOpen(false)}
+  //     >
+  //       {children}</Dropdown>
+  //   </div>
+  // )
 
   return (
     <Popover
+      disableAnimation
       placement="bottom"
       {...props}
       isOpen={isPopoverOpen}

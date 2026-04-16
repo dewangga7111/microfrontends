@@ -9,7 +9,7 @@ import { TableColumnType, TableRowType } from "@/types/table";
 import { FilterField } from "@/types/filter";
 import { getUsers } from "@/pages/users/api/users-api";
 import { User } from "@/types/users";
-import RenderCell from "./cells/render-cell";
+import RenderCell from "../components/users-render-cell";
 
 export default function UsersPage() {
   const navigate = useNavigate();

@@ -8,7 +8,7 @@ import { useNavigate } from "react-router-dom";
 import { useState } from "react";
 
 import { showSuccessToast } from "@/utils/common";
-import { ConfirmationProvider, useConfirmation } from "@/contexts/confirmation-context";
+import { ConfirmationProvider, useConfirmation } from "shared_app/ConfirmationContext";
 import { actionButtons, button, form } from "@/components/primitives";
 import constants from "@/utils/constants";
 

@@ -9,9 +9,9 @@ import { TableColumnType, TableRowType } from "shared_app/types/table";
 import { FilterField } from "@/types/filter";
 import { getRoles, deleteRole } from "@/pages/roles/api/roles-api";
 import { Role } from "@/types/roles";
-import { ConfirmationProvider, useConfirmation } from "@/contexts/confirmation-context";
+import { ConfirmationProvider, useConfirmation } from "shared_app/ConfirmationContext";
 import { showSuccessToast } from "@/utils/common";
-import RenderCell from "./cells/render-cell";
+import RenderCell from "./../components/roles-render-cell";
 import ErrorBoundary from '@/components/error-boundary';
 
 function RolesPageContent() {

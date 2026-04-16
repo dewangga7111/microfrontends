@@ -21,9 +21,9 @@ import { EllipsisVertical, LogOut, Menu, User } from "lucide-react";
 import { MobileView, isMobile } from "react-device-detect";
 
 import SidebarContent from "./sidebar/sidebar-content";
-import { useConfirmation } from "@/contexts/confirmation-context";
+import { useConfirmation } from "shared_app/ConfirmationContext";
 import { showSuccessToast } from "@/utils/common";
-import { ManagedPopover } from "@/components/popover/managed-popover";
+import { ManagedPopover } from "shared_app/ManagedPopover";
 import constants from "@/utils/constants"
 
 interface NavbarProps {

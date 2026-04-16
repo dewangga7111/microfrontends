@@ -74,6 +74,9 @@ export default defineConfig({
     new rspack.container.ModuleFederationPlugin({
       name: 'users_app',
       filename: 'remoteEntry.js',
+      remotes: {
+        shared_app: "shared_app@http://localhost:3005/remoteEntry.js",
+      },
       exposes: {
         './UsersTable': './src/pages/users/views/users-table.tsx',
         './UserAdd': './src/pages/users/views/user-add.tsx',
@@ -83,6 +86,8 @@ export default defineConfig({
         react: { singleton: true, eager: true },
         'react-dom': { singleton: true, eager: true },
         'react-router-dom': { singleton: true },
+        '@heroui/react': { singleton: true },
+        'framer-motion': { singleton: true },
       },
       dts: isDev ? false : { consumeTypes: true },
     }),

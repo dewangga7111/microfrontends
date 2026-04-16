@@ -7,7 +7,7 @@ import { ThemeProvider as NextThemesProvider } from "next-themes";
 
 import { ReduxProvider } from "@/redux/providers";
 import { PermissionProvider } from "@/contexts/permission-context";
-import { ConfirmationProvider } from "@/contexts/confirmation-context";
+import { ConfirmationProvider } from "shared_app/ConfirmationContext";
 
 declare module "@react-types/shared" {
   interface RouterConfig {

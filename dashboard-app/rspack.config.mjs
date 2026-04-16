@@ -51,6 +51,8 @@ export default defineConfig({
         react: { singleton: true, eager: true },
         'react-dom': { singleton: true, eager: true },
         'react-router-dom': { singleton: true },
+        '@heroui/react': { singleton: true },
+        'framer-motion': { singleton: true },
       },
       dts: isDev ? false : { consumeTypes: true },
     }),

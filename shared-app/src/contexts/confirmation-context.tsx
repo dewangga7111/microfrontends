@@ -52,6 +52,7 @@ export const ConfirmationProvider = ({ children }: { children: ReactNode }) => {
     <ConfirmationContext.Provider value={{ confirm }}>
       {children}
       <Modal
+        disableAnimation
         isOpen={isOpen}
         onOpenChange={setIsOpen}
         isDismissable={false}

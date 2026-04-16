@@ -1,4 +1,4 @@
-declare module "host_app/ConfirmationContext" {
+declare module "shared_app/ConfirmationContext" {
   export const ConfirmationProvider: React.ComponentType<{ children: React.ReactNode }>;
   export const useConfirmation: () => {
     confirm: (params: {

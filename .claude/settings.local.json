@@ -10,7 +10,9 @@
       "Bash(xargs kill *)",
       "Bash(node -e ' *)",
       "Bash(node_modules/.bin/rspack build *)",
-      "Bash(grep -rn \"generateTypes\\\\|dts:\" /Users/aldidewangga/Project/BSP/microfrontends/*/rspack.config.mjs)"
+      "Bash(grep -rn \"generateTypes\\\\|dts:\" /Users/aldidewangga/Project/BSP/microfrontends/*/rspack.config.mjs)",
+      "Bash([ -f \"$d/src/provider.tsx\" ])",
+      "Bash(grep -n '@heroui/system\\\\|@heroui/react' __TRACKED_VAR__/src/provider.tsx)"
     ],
     "additionalDirectories": [
       "/Users/aldidewangga/Project/BSP/microfrontends/login-app"
