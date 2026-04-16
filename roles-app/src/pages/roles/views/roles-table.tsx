@@ -1,17 +1,18 @@
 import '@/styles/globals.css';
-import { useState, useEffect } from "react";
+import { useState, useEffect, Suspense } from "react";
 import { useNavigate } from "react-router-dom";
 
-import Datatable from "@/components/data-table/datatable";
+import Datatable from "shared_app/Datatable";
 import Filter from "@/components/filters/filter";
 import constants from "@/utils/constants";
-import { TableColumnType, TableRowType } from "@/types/table";
+import { TableColumnType, TableRowType } from "shared_app/types/table";
 import { FilterField } from "@/types/filter";
 import { getRoles, deleteRole } from "@/pages/roles/api/roles-api";
 import { Role } from "@/types/roles";
 import { ConfirmationProvider, useConfirmation } from "@/contexts/confirmation-context";
 import { showSuccessToast } from "@/utils/common";
 import RenderCell from "./cells/render-cell";
+import ErrorBoundary from '@/components/error-boundary';
 
 function RolesPageContent() {
   const navigate = useNavigate();
@@ -72,17 +73,26 @@ function RolesPageContent() {
         onFilter={(data: any) => { setParams(data); loadRoles(data, 1); }}
         onClear={() => { setParams({}); loadRoles({}, 1); }}
       />
-      <Datatable
-        columns={columns}
-        rows={data}
-        renderCell={renderCell}
-        loading={loading}
-        page={page}
-        totalPage={totalPage}
-        totalRows={totalRows}
-        onPageChange={(p: number) => loadRoles(params, p)}
-        doAdd={() => navigate(`${constants.path.ROLES}/add`)}
-      />
+
+      <ErrorBoundary componentName="Datatable">
+        <Suspense fallback={
+          <div className="min-h-screen flex items-center justify-center bg-gray-50">
+            <div className="w-16 h-16 border-4 border-blue-500 border-t-transparent rounded-full animate-spin"></div>
+          </div>
+        }>
+          <Datatable
+            columns={columns}
+            rows={data}
+            renderCell={renderCell}
+            loading={loading}
+            page={page}
+            totalPage={totalPage}
+            totalRows={totalRows}
+            onPageChange={(p: number) => loadRoles(params, p)}
+            doAdd={() => navigate(`${constants.path.ROLES}/add`)}
+          />
+        </Suspense>
+      </ErrorBoundary>
     </div>
   );
 }

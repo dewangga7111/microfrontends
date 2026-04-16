@@ -37,6 +37,8 @@ export default defineConfig({
       exposes: {
         './ConfirmationContext': './src/contexts/confirmation-context',
         './ManagedPopover': './src/components/popover/managed-popover',
+        './Datatable': './src/components/data-table/datatable',
+        './types/table': './src/types/table',
       },
       shared: {
         react: { singleton: true, eager: true },

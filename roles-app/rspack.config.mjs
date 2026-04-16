@@ -48,6 +48,7 @@ export default defineConfig({
     new rspack.container.ModuleFederationPlugin({
       name: 'roles_app',
       filename: 'remoteEntry.js',
+      runtimePlugins: [path.resolve(__dirname, 'src/mf-runtime-plugin.ts')],
       remotes: {
         shared_app: 'shared_app@http://localhost:3005/remoteEntry.js',
       },
