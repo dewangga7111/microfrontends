@@ -48,9 +48,6 @@ export default defineConfig({
     new rspack.container.ModuleFederationPlugin({
       name: 'roles_app',
       filename: 'remoteEntry.js',
-      remotes: {
-        host_app: 'host_app@http://localhost:3000/remoteEntry.js',
-      },
       exposes: {
         './RolesTable': './src/pages/roles/views/roles-table.tsx',
         './RoleAdd': './src/pages/roles/views/role-add.tsx',

@@ -74,9 +74,6 @@ export default defineConfig({
     new rspack.container.ModuleFederationPlugin({
       name: 'users_app',
       filename: 'remoteEntry.js',
-      remotes: {
-        host_app: 'host_app@http://localhost:3000/remoteEntry.js',
-      },
       exposes: {
         './UsersTable': './src/pages/users/views/users-table.tsx',
         './UserAdd': './src/pages/users/views/user-add.tsx',
