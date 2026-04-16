@@ -5,7 +5,6 @@ import { useNavigate } from "react-router-dom";
 import constants from "@/utils/constants";
 import { RenderCellProps } from "@/types/table";
 import { ManagedPopover } from "shared_app/ManagedPopover";
-import { showSuccessToast } from "@/utils/common";
 
 interface Props extends RenderCellProps {
   onDelete?: () => void;
@@ -31,8 +30,7 @@ export default function RolesRenderCell({ item, columnKey, onDelete }: Props) {
             <ListboxItem
               key="permission"
               startContent={<Lock size={13} />}
-              // onPress={() => navigate(`${constants.path.ROLES}/permission/${item.id}`)}
-              onPress={() => showSuccessToast("Permission")}
+              onPress={() => navigate(`${constants.path.ROLES}/permission/${item.id}`)}
             >
               Permission
             </ListboxItem>

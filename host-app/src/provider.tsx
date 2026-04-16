@@ -27,6 +27,7 @@ export function Provider({ children }: { children: React.ReactNode }) {
               <ToastProvider
                 placement="top-right"
                 toastOffset={10}
+                disableAnimation
               />
               {children}
             </ConfirmationProvider>
