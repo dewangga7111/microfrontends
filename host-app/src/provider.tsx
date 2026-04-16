@@ -24,7 +24,10 @@ export function Provider({ children }: { children: React.ReactNode }) {
         <ReduxProvider>
           <PermissionProvider>
             <ConfirmationProvider>
-              <ToastProvider placement="top-right" toastOffset={10} />
+              <ToastProvider
+                placement="top-right"
+                toastOffset={10}
+              />
               {children}
             </ConfirmationProvider>
           </PermissionProvider>

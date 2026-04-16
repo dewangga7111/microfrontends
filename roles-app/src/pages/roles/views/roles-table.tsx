@@ -12,7 +12,6 @@ import { Role } from "@/types/roles";
 import { ConfirmationProvider, useConfirmation } from "shared_app/ConfirmationContext";
 import { showSuccessToast } from "@/utils/common";
 import RenderCell from "./../components/roles-render-cell";
-import ErrorBoundary from '@/components/error-boundary';
 
 function RolesPageContent() {
   const navigate = useNavigate();
@@ -74,25 +73,23 @@ function RolesPageContent() {
         onClear={() => { setParams({}); loadRoles({}, 1); }}
       />
 
-      <ErrorBoundary componentName="Datatable">
-        <Suspense fallback={
-          <div className="min-h-screen flex items-center justify-center bg-gray-50">
-            <div className="w-16 h-16 border-4 border-blue-500 border-t-transparent rounded-full animate-spin"></div>
-          </div>
-        }>
-          <Datatable
-            columns={columns}
-            rows={data}
-            renderCell={renderCell}
-            loading={loading}
-            page={page}
-            totalPage={totalPage}
-            totalRows={totalRows}
-            onPageChange={(p: number) => loadRoles(params, p)}
-            doAdd={() => navigate(`${constants.path.ROLES}/add`)}
-          />
-        </Suspense>
-      </ErrorBoundary>
+      <Suspense fallback={
+        <div className="min-h-screen flex items-center justify-center bg-gray-50">
+          <div className="w-16 h-16 border-4 border-blue-500 border-t-transparent rounded-full animate-spin"></div>
+        </div>
+      }>
+        <Datatable
+          columns={columns}
+          rows={data}
+          renderCell={renderCell}
+          loading={loading}
+          page={page}
+          totalPage={totalPage}
+          totalRows={totalRows}
+          onPageChange={(p: number) => loadRoles(params, p)}
+          doAdd={() => navigate(`${constants.path.ROLES}/add`)}
+        />
+      </Suspense>
     </div>
   );
 }
