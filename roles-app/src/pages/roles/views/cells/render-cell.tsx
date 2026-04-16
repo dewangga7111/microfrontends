@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom";
 
 import constants from "@/utils/constants";
 import { RenderCellProps } from "@/types/table";
-import { ManagedPopover } from "@/components/popover/managed-popover";
+import { ManagedPopover } from "shared_app/ManagedPopover";
 
 interface Props extends RenderCellProps {
   onDelete?: () => void;

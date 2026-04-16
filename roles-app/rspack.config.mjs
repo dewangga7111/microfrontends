@@ -48,6 +48,9 @@ export default defineConfig({
     new rspack.container.ModuleFederationPlugin({
       name: 'roles_app',
       filename: 'remoteEntry.js',
+      remotes: {
+        shared_app: 'shared_app@http://localhost:3005/remoteEntry.js',
+      },
       exposes: {
         './RolesTable': './src/pages/roles/views/roles-table.tsx',
         './RoleAdd': './src/pages/roles/views/role-add.tsx',
@@ -58,6 +61,8 @@ export default defineConfig({
         react: { singleton: true, eager: true },
         'react-dom': { singleton: true, eager: true },
         'react-router-dom': { singleton: true },
+        '@heroui/react': { singleton: true, eager: true },
+        'framer-motion': { singleton: true, eager: true },
       },
       dts: isDev ? false : { consumeTypes: true },
     }),

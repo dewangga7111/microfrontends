@@ -36,12 +36,13 @@ export default defineConfig({
       filename: 'remoteEntry.js',
       exposes: {
         './ConfirmationContext': './src/contexts/confirmation-context',
+        './ManagedPopover': './src/components/popover/managed-popover',
       },
       shared: {
-        react: { singleton: true },
-        'react-dom': { singleton: true },
-        '@heroui/react': { singleton: true },
-        'framer-motion': { singleton: true },
+        react: { singleton: true, eager: true },
+        'react-dom': { singleton: true, eager: true },
+        '@heroui/react': { singleton: true, eager: true },
+        'framer-motion': { singleton: true, eager: true },
       },
       dts: isDev ? false : { consumeTypes: true },
     }),

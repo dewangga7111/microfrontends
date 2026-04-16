@@ -86,8 +86,6 @@ export default defineConfig({
         react: { singleton: true, eager: true },
         'react-dom': { singleton: true, eager: true },
         'react-router-dom': { singleton: true, eager: true },
-        'react-redux': { singleton: true, eager: true },
-        '@reduxjs/toolkit': { singleton: true, eager: true },
         '@heroui/react': { singleton: true, eager: true },
         'framer-motion': { singleton: true, eager: true },
       },
