@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install *)",
+      "Bash(npm uninstall *)",
+      "Bash(npx rspack *)",
+      "Read(//Users/aldidewangga/.npm/_logs/**)",
+      "Bash(node_modules/.bin/rspack serve *)",
+      "Bash(lsof -ti:3000)",
+      "Bash(xargs kill *)",
+      "Bash(node -e ' *)",
+      "Bash(node_modules/.bin/rspack build *)",
+      "Bash(grep -rn \"generateTypes\\\\|dts:\" /Users/aldidewangga/Project/BSP/microfrontends/*/rspack.config.mjs)"
+    ],
+    "additionalDirectories": [
+      "/Users/aldidewangga/Project/BSP/microfrontends/login-app"
+    ]
+  }
+}
